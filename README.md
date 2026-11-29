@@ -1,57 +1,96 @@
-
 # AegisAI 🛡️
 
 An AI-powered incident investigation assistant, built step by step.
 
-AegisAI aims to help software engineers investigate application incidents by analyzing logs, identifying repeated errors, and eventually suggesting possible causes and fixes for human review.
+AegisAI aims to help software engineers investigate application incidents by analyzing logs, identifying recurring errors, grouping incidents, and eventually providing evidence-backed root-cause hypotheses for human review.
 
-## Current Progress
+## Current Implementation
 
-### Log Analyzer
-- Reads application log files
-- Identifies error messages
-- Counts repeated errors
-- Includes unit tests for the core logic
+### 1. Basic Log Analyzer
+- Reads application log files.
+- Identifies error messages.
+- Counts repeated errors.
+- Includes unit tests.
+
+### 2. Structured Log Analyzer
+- Parses log levels, timestamps, and messages.
+- Supports DEBUG, INFO, WARNING, ERROR, and CRITICAL.
+- Counts and ranks ERROR and CRITICAL messages.
+- Extracts surrounding log context.
+- Handles invalid input and boundary conditions.
+
+### 3. Incident Grouping Engine
+- Groups ERROR and CRITICAL entries by exact message.
+- Preserves original log entries and timestamps.
+- Prioritizes CRITICAL severity.
+- Sorts incidents deterministically by occurrence count.
 
 ## Project Structure
 
 ```text
 AegisAI/
-└── log-analyzer/
-    ├── analyzer.py
-    ├── sample.log
-    └── test_analyzer.py
+├── log-analyzer/
+│   ├── analyzer.py
+│   ├── structured_analyzer.py
+│   ├── incident_grouper.py
+│   ├── sample.log
+│   ├── test_analyzer.py
+│   ├── test_structured_analyzer.py
+│   └── test_incident_grouper.py
+├── .gitignore
+└── README.md
 ```
 
 ## Requirements
 
 - Python 3.10 or later
-- No external packages needed for the log analyzer
+- No external Python packages required for the current log analyzer modules.
 
-## Run the Analyzer
-
-From the repository root:
+## Run the Basic Analyzer
 
 ```bash
 python log-analyzer/analyzer.py
 ```
 
-## Run the Tests
+## Run the Structured Analyzer
+
+```bash
+python log-analyzer/structured_analyzer.py
+```
+
+## Run All Tests
 
 ```bash
 python -m unittest discover -s log-analyzer -p "test_*.py" -v
 ```
 
-## Roadmap
+Alternatively, using uv with Python 3.13:
 
-- [x] Build the initial log analyzer
-- [x] Add unit tests
-- [ ] Verify execution and test results
-- [ ] Add structured log analysis
-- [ ] Build an API using FastAPI
-- [ ] Integrate AI-assisted incident investigation
-- [ ] Create a web dashboard
+```bash
+uv run --python 3.13 python -m unittest discover -s log-analyzer -p "test_*.py" -v
+```
 
-## Important
+## Development Roadmap
 
-This project is under active development. Features will be added and verified incrementally.
+- [x] Build the initial log analyzer.
+- [x] Add unit tests for basic log analysis.
+- [x] Implement structured log parsing.
+- [x] Add error ranking and log context extraction.
+- [x] Implement deterministic incident grouping.
+- [x] Add incident grouping unit tests.
+- [ ] Build and verify the FastAPI backend.
+- [ ] Implement incident timeline reconstruction.
+- [ ] Implement evidence correlation.
+- [ ] Integrate the LLM investigation engine.
+- [ ] Add structured Pydantic response validation.
+- [ ] Build the React dashboard.
+- [ ] Add integration tests and error handling.
+- [ ] Prepare deployment and product launch.
+
+## Project Status
+
+The current implementation focuses on Python-based log analysis and deterministic incident grouping.
+
+Backend, LLM, frontend, and deployment milestones will be marked complete only after implementation and verification.
+
+This project is under active development.
