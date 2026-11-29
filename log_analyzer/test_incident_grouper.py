@@ -1,7 +1,7 @@
 
 import unittest
 
-from incident_grouper import group_incidents
+from log_analyzer.incident_grouper import group_incidents
 
 
 class TestIncidentGrouper(unittest.TestCase):

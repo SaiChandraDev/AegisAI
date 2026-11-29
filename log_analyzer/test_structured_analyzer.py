@@ -1,7 +1,7 @@
 import unittest
 from collections import Counter
 
-from structured_analyzer import (
+from log_analyzer.structured_analyzer import (
     parse_log_line,
     analyze_logs,
     rank_errors,

@@ -1,6 +1,6 @@
 
 import unittest
-from analyzer import find_errors
+from log_analyzer.analyzer import find_errors
 
 
 class TestLogAnalyzer(unittest.TestCase):
