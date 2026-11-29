@@ -42,7 +42,27 @@ class TestAegisAIAPI(unittest.TestCase):
         self.assertEqual(result["incidents"][0]["severity"], "ERROR")
 
         self.assertEqual(result["incidents"][1]["severity"], "CRITICAL")
+    def test_analyze_endpoint_returns_chronological_timeline(self):
+        payload = {
+            "log_text": (
+                "2026-11-29 10:03:00 ERROR : Third event\n"
+                "2026-11-29 10:01:00 INFO : First event\n"
+                "2026-11-29 10:02:00 WARNING : Second event"
+            )
+        }
 
+        response = self.client.post("/analyze", json=payload)
+
+        self.assertEqual(response.status_code, 200)
+
+        result = response.json()
+
+        self.assertEqual(
+            [log["message"] for log in result["timeline"]],
+            ["First event", "Second event", "Third event"],
+        )
+
+        self.assertEqual(result["total_entries"], 3)
     def test_analyze_rejects_empty_input(self):
         response = self.client.post(
             "/analyze",
