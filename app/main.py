@@ -1,14 +1,14 @@
-
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 from log_analyzer.structured_analyzer import analyze_logs
 from log_analyzer.incident_grouper import group_incidents
+from log_analyzer.timeline import reconstruct_timeline
 
 
 app = FastAPI(
     title="AegisAI API",
-    description="API for log analysis and incident grouping",
+    description="API for log analysis, incident grouping, and timeline reconstruction",
     version="0.1.0",
 )
 
@@ -46,10 +46,12 @@ def analyze_log_content(request: AnalyzeRequest):
         )
 
     incidents = group_incidents(logs)
+    timeline = reconstruct_timeline(logs)
 
     return {
         "total_entries": len(logs),
         "error_count": sum(error_counts.values()),
         "logs": logs,
         "incidents": incidents,
+        "timeline": timeline,
     }
